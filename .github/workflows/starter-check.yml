@@ -19,4 +19,7 @@ jobs:
       - run: python -m pip install pytest==9.1.1 pytest-timeout==2.4.0
       - run: python -m pytest -q --ignore=tests/integration
       - run: docker info > /dev/null
+      - run: docker build --progress=plain --platform linux/amd64 -t aio-template:pytest .
       - run: python -m pytest -q tests/integration -m integration --timeout=600
+        env:
+          AIO_PYTEST_USE_PREBUILT_IMAGE: "true"
