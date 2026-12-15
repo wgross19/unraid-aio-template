@@ -50,3 +50,13 @@ def test_explicit_secret_override_skips_generated_secret(
             "grep '^APP_SECRET_KEY=' /config/aio/generated.env || true"
         )
         assert result.stdout.strip() == ""  # nosec B101
+
+
+def test_diagnostic_export_omits_application_secret(runtime: DockerRuntime) -> None:
+    import json
+
+    with runtime.container(env_overrides={"APP_SECRET_KEY": "test-only-sentinel"}) as c:
+        c.wait_for_http()
+        report = c.exec("aio diagnostics export").stdout
+        assert "test-only-sentinel" not in report  # nosec B101
+        assert json.loads(report)["app"] == "template-aio"  # nosec B101
