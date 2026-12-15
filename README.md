@@ -24,3 +24,18 @@ This template provides:
 8. Run central validation before publishing an image.
 
 Keep application-specific runtime behavior in the app repository. Keep shared validation, release, registry, upstream, and catalog behavior in the App Factory.
+
+## Local diagnostics
+
+Run these commands in an Unraid terminal. Substitute your container name if you changed it.
+
+```bash
+docker exec template-aio aio version
+docker exec template-aio aio config validate
+docker exec template-aio aio doctor
+docker exec template-aio aio diagnostics export > template-aio-diagnostics.json
+```
+
+The configuration check inspects settings and mount presence. Doctor also checks local listeners. A notice is advisory. An error returns a nonzero status. Use `aio doctor --json` for scripts. A listening port does not prove an end-to-end application request, and Docker volumes can be anonymous. Verify host mappings before recreating a container.
+
+The export includes only fixed check names, outcomes and advice. It omits log contents, credentials, host paths and user files. Review the local JSON before sharing it. The command uploads nothing.

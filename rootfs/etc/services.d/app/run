@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ENV_FILE="/config/aio/generated.env"
-if [ -f "${ENV_FILE}" ]; then
+if [[ -z ${APP_SECRET_KEY-} && -f ${ENV_FILE} ]]; then
     set -a
     . "${ENV_FILE}"
     set +a

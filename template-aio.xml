@@ -8,6 +8,7 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/wgross19/yourapp-aio/issues</Support>
+  <ReadMe>https://github.com/wgross19/yourapp-aio#readme</ReadMe>
   <Project>https://github.com/wgross19/yourapp-aio</Project>
   <Overview>Replace this overview with the real app description and first-run guidance.</Overview>
   <Changes>### 2026-06-18&#xD;
