@@ -17,7 +17,7 @@ This repository is the canonical baseline for current and future Unraid AIO repo
 
 ## Release model
 
-- Packages or derived artifacts may publish from downstream repos automatically.
+- Verify this starter with [the starter workflow](.github/workflows/starter-check.yml). Keep its PR check separate from [application checks](https://github.com/wgross19/aio-fleet/blob/main/docs/required-checks.md). A green starter run makes no claim about a derived app's release.
 - This repo itself uses normal semver releases such as `v0.1.0`.
 - Formal changelog updates and GitHub Releases are release-driven.
 - Keep changelog-friendly Conventional Commit titles and PR titles.
@@ -31,6 +31,12 @@ This repository is the canonical baseline for current and future Unraid AIO repo
   - Unraid template metadata
   - support/community files
 - Document tradeoffs plainly and avoid overstating what the template guarantees.
+
+## Preparing a derived repository
+
+- Replace this file, the README and every example guide with the actual package contract. Use the [customization guide](docs/customization-guide.md) and [release checklist](docs/release-checklist.md). Check relative paths from each document's directory.
+- Record upstream pins, supported platforms, storage and credential handling. Cover a new install, saved v2 fields, populated upgrades, refusal of unsafe inputs and independent recovery. Include a user-facing `docs/upgrading.md`.
+- Keep validation, registry access and catalog synchronization in Fleet. Release only the approved image and its matching assets. Verify feed propagation separately. Keep secrets and private user data out of support requests and fixtures.
 
 ## Community expectations
 

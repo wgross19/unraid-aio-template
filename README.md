@@ -2,7 +2,9 @@
 
 Starter repository for creating one Unraid AIO application package in the Unraid App Factory.
 
-This template provides:
+This is a runnable example. Its [starter check](.github/workflows/starter-check.yml) builds a Linux AMD64 example and exercises lifecycle and diagnostic behavior. Passing it does not qualify a derived application for a public release.
+
+The starter includes the following files.
 
 - A Dockerfile wrapper pattern.
 - `s6-overlay` runtime supervision.
@@ -21,7 +23,13 @@ This template provides:
 5. Replace the starter tests with real lifecycle checks.
 6. Register the repository in `aio-fleet/fleet.yml`.
 7. Export the generated `.aio-fleet.yml` contract.
-8. Run central validation before publishing an image.
+8. Follow [the customization guide](docs/customization-guide.md), run central validation and complete the [release checklist](docs/release-checklist.md).
+
+## Before inviting users to update
+
+Replace this README, [maintainer instructions](AGENTS.md) and all example guides with app-specific instructions. Add `docs/upgrading.md` and link it from the app README. Separate fresh installs from existing containers. Show how to find the running digest and mounts, preserve settings and credentials, restore an isolated copy, verify reads and writes after restart, and recover with the previous image and matching data.
+
+An Unraid v2 template needs `Config Type="Path"` entries for intended mounts. Updating an image can retain an older saved template. Test both paths. Publish and verify the exact application image before syncing its template. Check [the catalog](https://github.com/wgross19/awesome-unraid) and the served Community Applications listing separately.
 
 Keep application-specific runtime behavior in the app repository. Keep shared validation, release, registry, upstream, and catalog behavior in the App Factory.
 

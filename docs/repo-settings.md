@@ -24,9 +24,7 @@ Create a ruleset for `main`:
 - block branch deletion
 - include administrators
 
-Suggested required checks:
-
-- `aio-fleet / required`
+For a registered app verify `aio-fleet / required` from the intended Fleet App on a real PR. The starter itself uses `starter`. Check [the current baseline](https://github.com/wgross19/aio-fleet/blob/main/docs/required-checks.md) before changing any ruleset.
 
 ## Actions
 
@@ -54,7 +52,7 @@ Suggested required checks:
 
 ## Secrets and Variables
 
-App repos should not carry repo-local workflow secrets for shared automation. Configure the GitHub App, Docker Hub credentials, and GHCR token in `aio-fleet`; keep app-local secrets only when the runtime itself needs them.
+Keep shared release credentials in Fleet. Verify the protected environment, GitHub App installation and package access. Use job-scoped credentials where supported. Never store a user's runtime credentials in the app repository.
 
 Generated fleet commits should come from the Fleetbot GitHub App path, not from a machine-user PAT. If a derived repo ever needs a repo-local generated PR writer, it must create a GitHub App token, enable verified bot signing, and fail when generated PR commits are not verified.
 

@@ -183,6 +183,10 @@ Important persistent paths:
 - `{{PATH_2}}`
 - `{{PATH_3}}`
 
+## Updating and recovery
+
+{{LINK_TO_APP_UPGRADE_GUIDE}}. Explain any affected versions and required backup, validation or recovery steps. Do not request full logs, saved templates or data files.
+
 ## Support scope
 
 This thread covers the wgross19 Unraid AIO packaging for {{APP_NAME}}.
@@ -190,9 +194,10 @@ This thread covers the wgross19 Unraid AIO packaging for {{APP_NAME}}.
 For support, please include:
 
 - your Unraid version
-- your container template settings that matter to the issue
-- relevant container logs
-- screenshots if the issue is UI-related
+- starting and target image versions, CPU architecture and whether you reused a saved template
+- the affected field names and mount types, without private values or host paths
+- a short redacted error, with private addresses, credentials and personal data removed
+- only sanitized screenshots if needed
 - what you expected to happen vs what actually happened
 
 If the issue appears to be upstream behavior rather than the Unraid packaging layer, I may redirect you to the upstream project as appropriate.
