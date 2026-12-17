@@ -1,6 +1,6 @@
 # Unraid Support Thread Template
 
-This document is the standard template for Unraid forum support threads for wgross19 AIO apps.
+Use this outline to draft the first forum post for a derived app. The separate [Fleet renderer](https://github.com/wgross19/aio-fleet/blob/main/docs/support-thread-template.md) uses its own template. Both need a human check against the released image, XML and upgrade guide. Replace generic paths and first-boot advice with tested values. Confirm the intended public destination and obtain authorization before posting.
 
 Use it for:
 
@@ -30,18 +30,11 @@ This is the best fit for CA because:
 
 ### Where to post
 
-Preferred destination:
+Check the current Unraid forum rules and destination before posting. Look for an existing support thread first. If you cannot post in the intended area, retain the draft and resolve access with the maintainer.
 
-- `Docker Containers` on the Unraid forums
+### Links to consider
 
-If you cannot post there directly:
-
-- create the thread elsewhere on the Unraid forums
-- ask a moderator to move it into the correct section
-
-### What is allowed
-
-Safe and recommended:
+Include only verified, relevant links permitted by the destination.
 
 - GitHub repo links
 - upstream project links
@@ -102,7 +95,9 @@ Every support thread should include:
 - who it is for
 - install notes
 - first-boot expectations
-- persistence paths
+- actual persistent targets, required credential names and first-login procedure
+- tested versions and CPU architectures
+- update, backup and rollback guide
 - key limitations
 - support scope
 - project links
@@ -225,12 +220,9 @@ If this AIO saves you time, support is appreciated. The main goal here is making
 
 ## Posting Notes
 
-After posting:
-
-1. save the final thread URL
-2. update the app XML `<Support>` field to that URL
-3. sync the XML into `awesome-unraid`
-4. only then submit or refresh the CA catalog state
+1. Keep drafts private until authorized. Remove placeholders, personal addresses, secrets, saved XML and unredacted diagnostics. Check each link and screenshot.
+2. Once published, verify the public URL and propose it in the source app's `<Support>` field. Check that users can reach it without privileged access.
+3. Follow the [release checklist](release-checklist.md). Hold any fields that require an unavailable image. Propose approved changes through the catalog PR path and verify the primary CA listing separately.
 
 ## Drafting Rules For Automation
 

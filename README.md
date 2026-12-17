@@ -1,49 +1,58 @@
 # Unraid AIO App Template
 
-Starter repository for creating one Unraid AIO application package in the Unraid App Factory.
+Build an Unraid application that users can install as one container. This repository is a **runnable starter for maintainers**. It demonstrates a small HTTP service, persistent settings, diagnostics and a Community Applications XML form.
 
-This is a runnable example. Its [starter check](.github/workflows/starter-check.yml) builds a Linux AMD64 example and exercises lifecycle and diagnostic behavior. Passing it does not qualify a derived application for a public release.
+Looking for an app to install? Browse the [published Unraid App Factory catalog](https://github.com/wgross19/awesome-unraid). The sample names, image references, icon and support links here are placeholders.
 
-The starter includes the following files.
+## Try the starter
 
-- A Dockerfile wrapper pattern.
-- `s6-overlay` runtime supervision.
-- An Unraid Community Applications XML template.
-- Root filesystem initialization and service examples.
-- Integration test scaffolding.
-- Public-repository documentation and support files.
-- The `.aio-fleet.yml` contract used by the central App Factory.
-
-## Create an app
-
-1. Create a new repository from this template.
-2. Replace the placeholder Dockerfile and runtime commands.
-3. Rename and customize `template-aio.xml`.
-4. Replace the icon and application documentation.
-5. Replace the starter tests with real lifecycle checks.
-6. Register the repository in `aio-fleet/fleet.yml`.
-7. Export the generated `.aio-fleet.yml` contract.
-8. Follow [the customization guide](docs/customization-guide.md), run central validation and complete the [release checklist](docs/release-checklist.md).
-
-## Before inviting users to update
-
-Replace this README, [maintainer instructions](AGENTS.md) and all example guides with app-specific instructions. Add `docs/upgrading.md` and link it from the app README. Separate fresh installs from existing containers. Show how to find the running digest and mounts, preserve settings and credentials, restore an isolated copy, verify reads and writes after restart, and recover with the previous image and matching data.
-
-An Unraid v2 template needs `Config Type="Path"` entries for intended mounts. Updating an image can retain an older saved template. Test both paths. Publish and verify the exact application image before syncing its template. Check [the catalog](https://github.com/wgross19/awesome-unraid) and the served Community Applications listing separately.
-
-Keep application-specific runtime behavior in the app repository. Keep shared validation, release, registry, upstream, and catalog behavior in the App Factory.
-
-## Local diagnostics
-
-Run these commands in an Unraid terminal. Substitute your container name if you changed it.
+Use a disposable Linux AMD64 Docker environment with Python 3.13 and Git. Run these commands from a clean clone. The [integration helper](tests/helpers.py) publishes a temporary HTTP port on all host interfaces and can include logs in failures. Use an isolated runner, a local Docker daemon and synthetic data.
 
 ```bash
-docker exec template-aio aio version
-docker exec template-aio aio config validate
-docker exec template-aio aio doctor
-docker exec template-aio aio diagnostics export > template-aio-diagnostics.json
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install pytest==9.1.1 pytest-timeout==2.4.0
+python -m pytest -q --ignore=tests/integration
+docker info > /dev/null
+docker build --progress=plain --platform linux/amd64 -t aio-template:pytest .
+AIO_PYTEST_USE_PREBUILT_IMAGE=true python -m pytest -q tests/integration -m integration --timeout=600
 ```
 
-The configuration check inspects settings and mount presence. Doctor also checks local listeners. A notice is advisory. An error returns a nonzero status. Use `aio doctor --json` for scripts. A listening port does not prove an end-to-end application request, and Docker volumes can be anonymous. Verify host mappings before recreating a container.
+The [starter workflow](.github/workflows/starter-check.yml) runs the same checks. Look for executed integration tests. Without Docker the local fixture can skip them. The tests exercise boot, HTTP readiness, restart, a secret override and diagnostic redaction.
 
-The export includes only fixed check names, outcomes and advice. It omits log contents, credentials, host paths and user files. Review the local JSON before sharing it. The command uploads nothing.
+To inspect the example yourself, run this Bash snippet after building the image. It starts a disposable container without published ports, waits up to two minutes for health and stops only the container it created.
+
+```bash
+(
+  set -eu
+  id=$(docker run --rm -d --platform linux/amd64 aio-template:pytest)
+  trap 'docker stop "$id" > /dev/null' EXIT
+  for attempt in {1..60}; do
+    state=$(docker inspect --format '{{.State.Health.Status}}' "$id")
+    if [ "$state" = healthy ]; then break; fi
+    sleep 2
+  done
+  [ "$state" = healthy ] || { echo "Startup failed, health is $state"; exit 1; }
+  docker exec "$id" aio version
+  docker exec "$id" aio config validate
+  docker exec "$id" aio doctor --json
+  docker exec "$id" aio diagnostics export
+)
+```
+
+The [example server](rootfs/usr/local/bin/aio-template-app.py) returns `ok` at `/health` on port 8080. The [bootstrap script](rootfs/etc/cont-init.d/01-bootstrap.sh) saves a generated value in `/config/aio/generated.env` when no override is supplied. Mount checks alone cannot tell whether you selected durable host directories. The disposable example uses Docker-managed volumes. Keep real data elsewhere.
+
+## Turn it into an application
+
+| Start here | What to replace |
+| --- | --- |
+| [Dockerfile](Dockerfile) and [service](rootfs/etc/services.d/app/run) | Pin the real upstream, supervise its processes, drop privileges and test a meaningful operation. The sample PostgreSQL service only sleeps. |
+| [XML](template-aio.xml) and [icon](assets/app-icon.png) | Map real ports, persistent paths and user settings. Describe defaults, first login and recovery. |
+| [Tests](tests/integration/test_container_runtime.py) | Prove a fresh install, durable writes, recreation, upgrade and independent restore on each advertised platform. |
+| [Sample manifest](.aio-fleet.yml) | Generate the real contract from [Fleet](https://github.com/wgross19/aio-fleet). A new diagnostics profile and production enrollment need separate review. |
+
+Follow the [customization guide](docs/customization-guide.md) to start from a reviewed copy. The [Fleet field guide](https://github.com/wgross19/aio-fleet/blob/main/skills/unraid-aio-fleet/SKILL.md) includes a sample local manifest, tool integration and the route to Community Applications. Keep the `starter` workflow in this repository. Remove it from the new app when moving validation to Fleet. Changes to this starter do not update existing packages.
+
+For a derived app, plan [upstream updates](docs/upstream-tracking.md), [advanced settings](docs/power-user.md) and any [separate components](docs/suite-components.md). Review [repository settings](docs/repo-settings.md) before enabling automation.
+
+Before release, replace the README, [agent instructions](AGENTS.md) and sample guides. Write a user-facing `docs/upgrading.md` for older saved settings, backups and rollback. Use the [release checklist](docs/release-checklist.md) to verify the image before catalog submission. The [starter's own releases](docs/releases.md) version the scaffolding.
