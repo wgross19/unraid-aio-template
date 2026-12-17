@@ -6,7 +6,7 @@ image:
   name: wgross19/example-aio
   cache_scope: example-aio-image
   pytest_tag: example-aio:pytest
-  publish_platforms: linux/amd64,linux/arm64
+  publish_platforms: linux/amd64
 release:
   name: Example AIO
   profile: changelog-version

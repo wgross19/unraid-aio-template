@@ -4,6 +4,10 @@ Build an Unraid application that users can install as one container. This reposi
 
 Looking for an app to install? Browse the [published Unraid App Factory catalog](https://github.com/wgross19/awesome-unraid). The sample names, image references, icon and support links here are placeholders.
 
+## CPU support
+
+New Unraid apps start with **Linux AMD64** for 64-bit Intel and AMD hosts. The [starter check](.github/workflows/starter-check.yml) builds and runs this platform. ARM64 is an [optional Fleet target](docs/customization-guide.md#choose-cpu-targets) with its own native tests. An ARM64-capable base alone cannot establish support for the app.
+
 ## Try the starter
 
 Use a disposable Linux AMD64 Docker environment with Python 3.13 and Git. Run these commands from a clean clone. The [integration helper](tests/helpers.py) publishes a temporary HTTP port on all host interfaces and can include logs in failures. Use an isolated runner, a local Docker daemon and synthetic data.
