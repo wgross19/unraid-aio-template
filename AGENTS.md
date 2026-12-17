@@ -11,6 +11,10 @@ This is the shared, runnable starter for an Unraid all-in-one application. First
 
 See the [customization guide](docs/customization-guide.md) and the [Unraid AIO Fleet field guide](https://github.com/wgross19/aio-fleet/blob/main/skills/unraid-aio-fleet/SKILL.md). Read the local `AGENTS.md` in each affected checkout. Preserve existing changes, verify the working branch and upstream, and use focused PRs. Creating a repository, changing settings, running privileged jobs and publishing require authority for those actions.
 
+## Platform contract
+
+Keep the starter on `linux/amd64`. In a derived app review [CPU targets](docs/customization-guide.md#choose-cpu-targets) with Fleet before exporting the manifest. The enrolled repository's Fleet policy determines actual publication. A generated app file or a successful emulated build cannot enable ARM64. Every derived app must replace `test_starter_platform_matches_native_ci` in `tests/test_dockerfile_policy.py` when it removes the starter workflow, even if it keeps AMD64.
+
 ## Understand the example
 
 | File | Contract to preserve or deliberately replace |

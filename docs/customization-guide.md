@@ -42,6 +42,16 @@ Three details affect Fleet validation even after a successful starter build.
 - Match the image namespace and Registry URL to the approved Docker Hub package. The XML sample namespace is illustrative. The existing applications use `dub19` on Docker Hub and `wgross19` on GitHub.
 - Match the runtime health marker to the real probe. This starter uses Python's `urllib.request.urlopen`. Fleet's default s6 check looks for `curl -fsS`. Declare an accurate `runtime_healthcheck_markers` entry for a different probe and test the endpoint.
 
+## Choose CPU targets
+
+Start with `linux/amd64`. Check the upstream binary, all image stages, native extensions, services and bundled tools on an AMD64 machine. The starter CI checks this path. Keep the same default when registering the new application in [Fleet](https://github.com/wgross19/aio-fleet/blob/main/fleet.yml).
+
+For ARM64 support, first review native dependencies and the upgrade and rollback path on each CPU. Propose `publish_platforms: linux/amd64,linux/arm64` on the individual Fleet entry, never in the fleet-wide defaults. Regenerate the app contract from that reviewed entry. Require independent native build, runtime and recovery evidence for both platforms. A missing compatible predecessor calls for a reviewed enrollment plan. See [Fleet platform policy](https://github.com/wgross19/aio-fleet/blob/main/docs/production.md#choose-release-platforms).
+
+When changing an existing app, keep old version tags and digests intact. Tell ARM64 users which tested version to pin before a floating tag moves to an AMD64-only image.
+
+Every copy needs its own tests. When you remove the starter workflow, replace [the test that reads it](../tests/test_dockerfile_policy.py) with assertions on the derived app's generated contract and Dockerfile. Keep the starter workflow and its test together in this repository.
+
 ## Register and test without publishing
 
 Read [Fleet onboarding](https://github.com/wgross19/aio-fleet/blob/main/docs/onboarding.md) and [the agent guide](../AGENTS.md#validate-the-derived-copy). Model the entry locally before adding it to scheduled automation. Verify explicit Boolean visibility, staged catalog status, platform list, upstream monitor, exported test arguments and the XML and icon mapping. Review `onboard-repo` output before using it. It may suggest a public repository.
