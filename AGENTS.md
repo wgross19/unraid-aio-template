@@ -83,3 +83,11 @@ This prints a plan. Run the application tests and verify the real `aio-fleet / r
 Use [the derived-app checklist](docs/release-checklist.md). Compare the active [channel policy](https://github.com/wgross19/aio-fleet/blob/main/production.json) and reviewed destinations before any publication. A new product has no previous releases. Resolve its first-release eligibility explicitly with Fleet. Never invent a predecessor to pass an upgrade gate.
 
 Record the source and Fleet commits, selected architectures, test results and skips, known migration gaps and any unverified steps. Verify the actual public image and service before the matching catalog PR. Confirm the served template, user instructions and saved-installation path after distribution. Keep secrets and private data out of public evidence.
+
+## Code Review Rules
+
+Report concrete regressions introduced by the diff. Point to the changed line, describe the affected scenario and explain the impact. Distinguish repository evidence from live Unraid testing.
+
+- Flag starter changes that let a derived image fetch mutable or unchecked build inputs. Bind Fleet tools to a reviewed revision and verify the corresponding bytes before use.
+- Check first boot and recreation with a populated `/config/aio`. Preserve saved keys unless explicitly overridden, reject unsafe configuration without overwriting state, and drop privileges before serving requests.
+- Compare effective v2 XML paths and ports with the running example. Flag changes that leave durable data inside the container, ignore custom host mappings or expose secrets through defaults, logs or diagnostics.
