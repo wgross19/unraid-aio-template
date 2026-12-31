@@ -25,3 +25,7 @@ For a change to the starter itself, follow [starter releases](releases.md). Use 
 - [ ] Review the matching XML and icon in `awesome-unraid`. For a new listing also review catalog indexes, image counts and pinned validator support. Confirm `validate-catalog` on the exact PR and merged commit.
 - [ ] Compare the fresh primary Community Applications listing and linked files. Confirm the overview, support destination, WebUI, defaults, masks and paths users receive.
 - [ ] Record public release and catalog links, remaining limitations and the support path. Obtain approval for any external announcement.
+
+## Qualification scope
+
+Define the native user operation, saved settings, state boundaries, recovery proof and failure cases before enrollment. A first release needs a separate decision on absent history and initial catalog assets. Never copy another app’s source exception, migration list or evidence. Follow the [Fleet procedure](https://github.com/wgross19/aio-fleet/blob/main/docs/production.md) in force. Unknown changes require full coverage. Recheck delivery after catalog lag without rebuilding the image.
